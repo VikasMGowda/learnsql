@@ -50,7 +50,7 @@ select firstname,lastname,CGpa from Students where cgpa >= '9'AND cgpa <='9.5'
 -- Q6. [Medium] The parent meeting for Maharashtra and Kerala families is on the same day.
 --     Show FirstName, LastName and State of students from these two states. Use IN.
 --     Table: Students
-
+select firstname,lastname, state from Students where state = 'Maharashtra' or state= 'kerala'
 
 -- Q7. [Medium] Show the students whose email ID contains the word nair.
 --     Show FirstName, LastName and Email.
