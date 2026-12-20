@@ -37,7 +37,7 @@ select deptCode, deptname from Departments where Block ='c'
 -- Q4. [Simple] Show the teachers who have more than 20 years of experience.
 --     Show FirstName, LastName and ExperienceYears.
 --     Table: Teachers
-
+select FirstName,LastName, ExperienceYears from Teachers where ExperienceYears >= 20
 
 -- Q5. [Medium] The scholarship committee looks at students with a CGPA from 9.0 to 9.5 (both included).
 --     Show FirstName, LastName and CGPA. Use BETWEEN.
