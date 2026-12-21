@@ -91,6 +91,7 @@ select avg(experienceyears)as Average from Teachers
 --      Table: Teachers
 
 
+
 -- HW2. [Simple] What is the highest monthly salary paid to a teacher? Name the column HighestSalary.
 --      Table: Teachers
 

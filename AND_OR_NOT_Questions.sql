@@ -90,20 +90,34 @@ SELECT * FROM Students WHERE NOT (State = 'Karnataka' AND AdmissionType = 'CET')
    HOMEWORK
    --------------------------------------------------------------------- */
 
+select *from Students
+
+select * from Departments
+
+select* from Teachers
+
 -- HW1. [Simple] Show the male students in CSE (DeptId 1). Show FirstName and LastName.
 --      Table: Students
+select firstname,lastname,gender from Students where DeptId =1 and gender = 'm'
 
 
 -- HW2. [Simple] Show the teachers in Mechanical (DeptId 5) or Civil (DeptId 6). Show FirstName and DeptId.
 --      Table: Teachers
-
+select firstname,deptid from Teachers where DeptId = 5 or  DeptId = 6
 
 -- HW3. [Simple] Show the students who are not Inactive. Use NOT. Show FirstName, LastName and Status.
 --      Table: Students
+select firstname,lastname,status from Students where NOT status = 'inactive'
+
+select firstname,lastname,status from Students where status = 'inactive'
+
+select firstname,lastname,status from Students where status <> 'inactive'
 
 
 -- HW4. [Simple] Show the 2024 batch students from Chennai. Show FirstName, LastName and City.
 --      Table: Students
+
+
 
 
 -- HW5. [Simple] Show the departments in Block A or Block B. Show DeptCode and Block.

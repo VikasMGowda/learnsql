@@ -21,6 +21,7 @@ select top 1 *from Departments
 -- Q1. [Simple] The Chennai alumni association wants a list of students from Chennai.
 --     Show FirstName, LastName and City.
 --     Table: Students
+
 select Firstname,LastName,city from students where city ='Chennai'
 
 -- Q2. [Simple] The accounts office wants to call every Inactive student.
@@ -56,6 +57,7 @@ select firstname,lastname, state from Students where state = 'Maharashtra' or st
 --     Show FirstName, LastName and Email.
 --     Table: Students
 
+select Firstname,Lastname,Email from Students where email is contains 'nair'
 
 -- Q8. [Complex] Students without a phone number can't get SMS alerts. Show FirstName, LastName and Phone
 --     for these students. Then try WHERE Phone = NULL. Why does it return no rows?
