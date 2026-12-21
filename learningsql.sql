@@ -346,3 +346,7 @@ GO
 
 SET NOEXEC OFF;   -- back to normal (only matters if the script stopped above)
 GO
+
+update Students set FirstName = 'vikas' where StudentId = 1196
+
+-- delete from Students where StudentId = 1196
