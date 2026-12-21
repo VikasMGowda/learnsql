@@ -21,7 +21,7 @@ GO
 
 select * from Students
 
-select sum(feespaid) TotalFees,sum(feespaid)/COUNT(studentid) as AverageFee,AVG(feespaid) as AverageFeespaid
+select sum(feespaid) TotalFees,sum(feespaid)/COUNT(studentid) as AverageFee,AVG(feespaid) as AverageFeespaid,
 count(studentId) StudentCount from Students
 
 
@@ -45,6 +45,7 @@ select min(cgpa) as LowestCGPA ,max(cgpa)as HighestCGPA from students where Dept
 --     separated by a comma and a space, in a column called CSETeachers.
 --     Table: Teachers
 
+select STRING_AGG(firstname,', ') from Teachers where DeptId = 1
 
 -- Q6. [Complex] The principal wants to know the gap between the highest and the lowest monthly salary.
 --     Show MaxSalary, MinSalary and the difference in a column called SalaryGap.
@@ -56,6 +57,10 @@ select max(salary) as Maxsalary , min(salary) as Minsalary,max(salary)-min(salar
 --     and show the result in a column called PercentWithCGPA. Run it once multiplying by 100
 --     and once by 100.0. Why are the two answers different?
 --     Table: Students
+
+select count(cgpa)cgpacount,count(*)allcount, 
+(count(cgpa) * 100) /count(*)as Percentwithcgpa ,
+(count(cgpa) * 100.0) /count(*) as Percentwithcgpa2 from Students where DeptId =1
 
 
 -- Q8. [Complex] Show AVG(CGPA) and SUM(CGPA) / COUNT(*) side by side. Why are the two numbers different?
@@ -73,6 +78,9 @@ select max(salary) as Maxsalary , min(salary) as Minsalary,max(salary)-min(salar
 --      number? Change the query so that it shows the exact average with decimals.
 --      Table: Teachers
 
+select * from Teachers
+
+select avg(experienceyears)as Average from Teachers
 
 
 /* ---------------------------------------------------------------------
