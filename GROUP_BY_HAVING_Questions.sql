@@ -71,6 +71,13 @@ ORDER BY StudentCount DESC
 -- Q9. [Complex] For each department (DeptId), show the number of teachers (TeacherCount) and their first names
 --     in one line, A to Z (TeacherNames). Why is there a group where DeptId is NULL?
 --     Table: Teachers
+select * from Teachers
+
+SELECT DeptId, COUNT(*) AS TeacherCount,
+STRING_AGG(FirstName, ', ')
+WITHIN GROUP (ORDER BY FirstName ASC) AS TeacherNames FROM Teachers
+GROUP BY DeptId
+ORDER BY DeptId
 
 
 -- Q10. [Complex] Run  SELECT City, FirstName, COUNT(*) FROM Students GROUP BY City  and read the error.
