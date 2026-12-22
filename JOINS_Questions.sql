@@ -10,6 +10,11 @@
 USE learningsql;
 GO
 
+select * from Students
+
+select * from Departments
+
+select * from Teachers
 /* ---------------------------------------------------------------------
    CLASS QUESTIONS
    --------------------------------------------------------------------- */
@@ -17,44 +22,72 @@ GO
 -- Q1. [Simple] Show each student's FirstName, LastName and the name of their department (DeptName).
 --     Tables: Departments, Students
 
-select firstname, lastname ,deptid
+select Firstname,lastname,DeptName from Students S Inner Join departments D
+on S.DeptId =5 and D.Deptid =5
 
 -- Q2. [Simple] Show each teacher's FirstName, Designation and department code (DeptCode) using INNER JOIN.
 --     There are 23 teachers. Why do only 21 appear?
 --     Tables: Departments, Teachers
+
+select firstname,designation,deptcode from Departments D inner join Teachers T
+on d.DeptId = T.DeptId 
 
 
 -- Q3. [Simple] Show the FirstName and LastName of the students in the Mechanical Engineering department.
 --     Filter by the department NAME, not by DeptId.
 --     Tables: Departments, Students
 
+Select s.firstname, s.lastname,d.DeptName from Departments D inner join Students S
+on d.Deptid = 5 and  s.DeptId = 5
 
 -- Q4. [Simple] Show every student's FirstName and their mentor's first name (in a column called MentorName).
 --     Students who don't have a mentor yet must still appear.
 --     Tables: Students, Teachers
+
+select * from Students s left join Teachers T 
+on s.MentorId = t.TeacherId
+where t.TeacherId is null
 
 
 -- Q5. [Medium] Show each student's FirstName, DeptCode and their mentor's first name (MentorName),
 --     using INNER JOIN for both joins. How many rows do you get, and who is missing compared with Q4?
 --     Tables: Departments, Students, Teachers
 
+select s.FirstName, d.DeptCode,t.firstname from Students S inner join Teachers t
+on s.MentorId = t.TeacherId
+inner join Departments D on d.DeptId = s.deptid
 
 -- Q6. [Medium] Which departments don't have any students yet? Show DeptCode and DeptName.
 --     Tables: Departments, Students
 
+select deptcode,deptname from Departments D left join Students S 
+on d.DeptId = s.DeptId
+where s.DeptId is null
 
 -- Q7. [Medium] Which teachers are not mentoring any student? Show their FirstName and Designation.
 --     Tables: Students, Teachers
+
+select t.firstname,t.designation from Teachers t left join Students s 
+on s.MentorId = t.TeacherId
+where s.StudentId is null
 
 
 -- Q8. [Medium] How many students are there in each department? Show the department NAME (DeptName)
 --     and StudentCount, biggest department first.
 --     Tables: Departments, Students
-
+select d.deptname,count(s.DeptId) as studentcount from Departments D left join Students s
+on d.DeptId= s.DeptId
+group by d.DeptName
+order by studentcount desc
 
 -- Q9. [Complex] Show the number of students in EVERY department (DeptCode and StudentCount), including departments
 --     that have no students, which must show 0. Why must you use COUNT(s.StudentId) and not COUNT(*)?
 --     Tables: Departments, Students
+
+select count(s.studentid) as studentcount from  Departments d left join Students s
+on d.DeptId = s.DeptId
+where d.DeptName is null
+order by studentcount
 
 
 -- Q10. [Complex] For every department, list its Active students (DeptCode, FirstName). Departments with no Active

@@ -28,14 +28,18 @@ order by studentcount desc
 -- Q2. [Medium] How many students are there in each department? Show DeptId and StudentCount, sorted by DeptId.
 --     Table: Students
 
-
+select deptid,count(*) as studentcount from Students
+group by DeptId
+order by DeptId
+  
 -- Q3. [Medium] The accounts office wants the total fees collected for each admission type (CET, COMEDK,
 --     Management). Show AdmissionType and TotalFees, highest first.
 --     Table: Students
 
-select admissionType, feespaid from students
-group by AdmissionType totalfees
-order by feespaid desc
+select admissionType, sum(feespaid) as totalfees  from students
+where AdmissionType in('CET', 'COMEDK','Management')  
+group by AdmissionType
+order by totalfees desc
 
 
 -- Q4. [Medium] For each teacher designation, show how many teachers have it and the highest salary in it.

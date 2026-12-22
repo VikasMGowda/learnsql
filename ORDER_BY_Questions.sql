@@ -26,11 +26,13 @@ select deptcode,deptname from Departments order by DeptName
 -- Q2. [Simple] Show the teachers from the highest salary to the lowest. Show FirstName, Designation and Salary.
 --     Table: Teachers
 
+select firstname,designation,salary from Teachers order by salary desc
 
 -- Q3. [Simple] Show the students from Hubballi in alphabetical order of FirstName.
 --     Show FirstName and LastName.
 --     Table: Students
 
+select firstname,lastname from Students where city ='hubballi' order by FirstName asc
 
 -- Q4. [Simple] Show the teachers by JoiningDate, the earliest first. Show FirstName and JoiningDate.
 --     Table: Teachers
