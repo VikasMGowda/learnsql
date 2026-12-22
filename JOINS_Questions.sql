@@ -40,6 +40,10 @@ on d.DeptId = T.DeptId
 Select s.firstname, s.lastname,d.DeptName from Departments D inner join Students S
 on d.Deptid = 5 and  s.DeptId = 5
 
+Select s.firstname, s.lastname,d.DeptName from Departments D inner join Students S
+on d.Deptid = s.DeptId 
+WHERE d.DeptName = 'Mechanical Engineering'
+
 -- Q4. [Simple] Show every student's FirstName and their mentor's first name (in a column called MentorName).
 --     Students who don't have a mentor yet must still appear.
 --     Tables: Students, Teachers
@@ -84,9 +88,9 @@ order by studentcount desc
 --     that have no students, which must show 0. Why must you use COUNT(s.StudentId) and not COUNT(*)?
 --     Tables: Departments, Students
 
-select count(s.studentid) as studentcount from  Departments d left join Students s
+select d.deptcode, count(s.studentid) as studentcount from  Departments d left join Students s
 on d.DeptId = s.DeptId
-where d.DeptName is null
+group by d.DeptCode
 order by studentcount
 
 
@@ -95,6 +99,7 @@ order by studentcount
 --      ON clause. Which version is correct, and why does the other one lose departments?
 --      Tables: Departments, Students
 
+select 
 
 -- Q11. [Complex] Show all teachers and all departments in one result: teacher FirstName and DeptCode.
 --      Include teachers who have no department AND departments that have no teacher .
@@ -116,68 +121,120 @@ order by studentcount
 -- HW1. [Simple] Show each teacher's FirstName, LastName and the name of their department (DeptName).
 --      Tables: Departments, Teachers
 
+ select t.firstname,t.lastname ,d.deptname from Departments d inner join Teachers t 
+ on d.DeptId = t.DeptId
 
 -- HW2. [Simple] Show each student's StudentId, FirstName and department code (DeptCode).
 --      Tables: Departments, Students
 
+select s.studentid,s.firstname,d.deptcode from Departments d inner join Students s
+on d.DeptId= s.DeptId
 
 -- HW3. [Simple] Show the FirstName and LastName of the students in the Civil Engineering department.
 --      Filter by the department name.
 --      Tables: Departments, Students
 
+select s.firstname,s.lastname from Departments d inner join Students s
+on d.DeptId= s.DeptId
+where DeptName = 'civil engineering'
 
 -- HW4. [Simple] Show the FirstName and DeptCode of the teachers whose department is in Block A.
 --      Tables: Departments, Teachers
 
+select t.firstname,d.deptcode from Departments d inner join Teachers t 
+on d.DeptId = t.DeptId
+where block = 'A'
 
 -- HW5. [Simple] Show every teacher's FirstName and DeptCode, including the teachers who don't belong to a department.
 --      Tables: Departments, Teachers
 
+select t.firstname,d.deptcode from Departments d left join Teachers t
+on d.DeptId = t.DeptId
 
 -- HW6. [Medium] Mentors are following up with Inactive students. Show each Inactive student's FirstName and
 --      their mentor's email (MentorEmail). Only students who have a mentor.
 --      Tables: Students, Teachers
 
+select s.firstname,t.email as MentorEmail from Students s inner join Teachers t 
+on s.MentorId = t.TeacherId
+where status = 'inactive'
 
 -- HW7. [Medium] Show the students whose mentor is an Assistant Professor: student FirstName and mentor FirstName
 --      (MentorName).
 --      Tables: Students, Teachers
 
+select s.firstname,t.firstname as MentorName from Students s inner join Teachers t
+on s.MentorId = t.TeacherId
+where Designation = 'assistant professor'
 
 -- HW8. [Medium] find the students who have no mentor.
 --      Show their FirstName and AdmissionYear.
 --      Tables: Students, Teachers
 
 
+select s.firstname,s.AdmissionYear from Students s left join Teachers t
+on s.MentorId = t.TeacherId
+where s.MentorId is null
+
 -- HW9. [Medium] Show each student's FirstName and DeptName, sorted by DeptName and then FirstName.
 --      Tables: Departments, Students
+
+select s.firstname, d.deptname from Departments d inner join Students s
+on d.DeptId = s.DeptId
+order by d.DeptName asc,s.firstname asc
 
 
 -- HW10. [Medium] How many teachers does each department have? Show DeptName and TeacherCount
 --       (only departments that have teachers).
 --       Tables: Departments, Teachers
 
+select d.deptname, count(t.teacherid) as teachercount from departments d inner join teachers t
+on d.deptid = t.DeptId
+group by d.DeptName,d.DeptId
+order by d.DeptId
 
 -- HW11. [Medium] Show the average CGPA of each department by name (DeptName and AvgCGPA), best first.
 --       Tables: Departments, Students
 
+select avg(s.cgpa) as averagecgpa,d.deptname from Departments d inner join Students s
+on d.DeptId = s.DeptId
+group by d.DeptId,d.DeptName
+order by averageCgpa desc
 
 -- HW12. [Medium] Show the female students whose department is in Block B: FirstName and DeptName.
 --       Tables: Departments, Students
+
+select s.firstname, d.deptname from Departments d inner join Students s
+on d.DeptId = s.DeptId
+where s.Gender = 'F' and d.Block = 'B'
 
 
 -- HW13. [Medium] Show each teacher's FirstName, Designation and the Block of their department, sorted by Block.
 --       Tables: Departments, Teachers
 
+select t.firstname,t.designation, d.block from Departments d inner join Teachers t
+on d.DeptId = t.DeptId
+order by Block 
 
--- HW14. [Medium] How many students does each teacher mentor? Show the teacher's FirstName and MenteeCount,
+-- HW14. [Medium] How many students does each teacher mentor? Show the teacher's FirstName and MentorCount,
 --       including teachers who mentor nobody (they should show 0), most first.
 --       Tables: Students, Teachers
+
+select t.firstname ,count(s.StudentId) as MentorCount from Teachers t left join Students s
+on t.TeacherId = s.MentorId 
+group by t.TeacherId,T.FirstName
+order by MentorCount desc
 
 
 -- HW15. [Medium] For AIML students (DeptCode 'AIML'), show the student's FirstName, the DeptName and the mentor's
 --       FirstName (MentorName). Use three tables.
 --       Tables: Departments, Students, Teachers
+
+select s.firstname,d.deptname ,t.firstname as MentorName from Departments d inner join Students s
+on d.DeptId = s.DeptId
+inner join Teachers t
+on s.MentorId = t.TeacherId
+where DeptCode = 'AIML'
 
 
 -- HW16. [Complex] Show the number of teachers in EVERY department (DeptCode and TeacherCount), including
