@@ -117,40 +117,53 @@ select firstname,lastname,status from Students where status <> 'inactive'
 -- HW4. [Simple] Show the 2024 batch students from Chennai. Show FirstName, LastName and City.
 --      Table: Students
 
-
+select firstname,lastname,city from Students where city = 'chennai' and AdmissionYear =2024
 
 
 -- HW5. [Simple] Show the departments in Block A or Block B. Show DeptCode and Block.
 --      Table: Departments
 
+select deptcode, block from Departments where block in('A','B')
+
+select deptcode, block from Departments where block ='A' or Block = 'B'
 
 -- HW6. [Medium] Show the Active AIML students (DeptId 7) whose CGPA is above 8. Show FirstName and CGPA.
 --      Table: Students
+
+select firstname,cgpa from students where DeptId = 7 and cgpa > 8 
 
 
 -- HW7. [Medium] Students who need extra classes: CGPA below 6 OR 3 or more backlogs.
 --      Show FirstName, CGPA and Backlogs.
 --      Table: Students
 
+select firstname, cgpa, backlogs from Students where cgpa < 6 or Backlogs >= 3
 
 -- HW8. [Medium] Show the teachers who joined after 2015 and earn less than 1,00,000.
 --      Show FirstName, JoiningDate and Salary.
 --      Table: Teachers
 
+select firstname,joiningdate ,salary from Teachers where JoiningDate > '2015' and salary < '100000'
 
 -- HW9. [Medium] Show the students from Pune or Mumbai who came through COMEDK.
 --      Show FirstName, City and AdmissionType. Think about brackets.
 --      Table: Students
 
+select firstname, city ,admissiontype from Students where (city = 'pune'or city = 'mumbai') and AdmissionType ='comedk'
+
+
+select firstname, city ,admissiontype from Students where city in('pune','mumbai') and AdmissionType ='comedk'
 
 -- HW10. [Medium] Show the students who are not in CSE, ISE or AIML (DeptId 1, 2, 7). Use NOT IN.
 --       Show FirstName and DeptId.
 --       Table: Students
 
+select firstname,deptid from Students where deptid not in(1,2,7)
 
 -- HW11. [Medium] Show the students from Hyderabad whose first name does not start with A. Use NOT LIKE.
 --       Table: Students
 
+select * from Students where city ='hyderabad' and firstname not like('A%')
 
 -- HW12. [Medium] The office is updating records: show the teachers who have no phone number OR no department.
 --       Show FirstName, Phone and DeptId.
