@@ -109,8 +109,16 @@ and status = 'active'
 --      Which rows have NULLs, and why?
 --      Tables: Departments, Teachers
 
+select t.firstname, d.deptcode from Departments d inner join Teachers t
+on d.DeptId = t.DeptId
+where t.DeptId is null
+union all
 select t.firstname, d.deptcode from Departments d left join Teachers t
 on d.DeptId = t.DeptId
+where t.DeptId is null
+
+select t.firstname, d.deptcode from Teachers t left join Departments d
+on  t.DeptId = d.DeptId
 where t.DeptId is null
 
 
@@ -119,6 +127,9 @@ where t.DeptId is null
 --      How many matches are there? (Hint: CROSS JOIN the Departments table with itself.)
 --      Table: Departments
 
+select d1.deptcode as team1,d2.deptcode as team2 from Departments d1 cross join Departments d2
+where d1.DeptId < d2.DeptId
+order by d1.DeptId,d2.DeptId
 
 
 /* ---------------------------------------------------------------------
@@ -256,19 +267,27 @@ group by DeptCode
 --       (ReportsToName). The Principal reports to nobody but must still appear.
 --       (Hint: join the Teachers table to itself.)
 --       Table: Teachers
-select * from Teachers
 
-select t.firstname+' '+t.LastName as teachername , t.ReportsTo  from Teachers t 
-where t.DeptId is null
+
+SELECT t.FirstName + ' ' + t.LastName AS TeacherName,m.FirstName + ' ' + m.LastName AS ReportsToName
+FROM Teachers t LEFT JOIN Teachers m
+ON t.ReportsTo = m.TeacherId
 
 
 -- HW18. [Complex] For each teacher who has people reporting to them, show their FirstName and how many people
 --       report to them (ReporteeCount), most first.
 --       Table: Teachers
 
+SELECT t1.FirstName, COUNT(t2.TeacherId) AS ReporteeCount
+FROM Teachers t1 INNER JOIN Teachers t2
+ON t1.TeacherId = t2.ReportsTo
+GROUP BY t1.TeacherId, t1.FirstName
+ORDER BY ReporteeCount DESC
 
 -- HW19. [Complex] Which departments, by name, have more than 25 students? Show DeptName and StudentCount.
 --       Tables: Departments, Students
+
+
 
 
 -- HW20. [Complex] Which mentors look after 2 or more Inactive students? Show the mentor's FirstName and

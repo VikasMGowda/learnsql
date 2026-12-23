@@ -19,20 +19,26 @@ GO
 --     of all students.
 --     Table: Students
 
+select firstname,cgpa from Students s
+where CGPA > (select avg(cgpa) as averagecgpa from Students)
 
 -- Q2. [Simple] Who is the highest-paid teacher? Show FirstName and Salary.
 --     Do it with a subquery: no TOP and no ORDER BY.
 --     Table: Teachers
 
+select firstname,salary from Teachers where salary in (select max(salary) from teachers)
 
 -- Q3. [Simple] Show the FirstName and DeptId of the students whose department is in Block A.
 --     Use IN with a subquery on Departments (no JOIN).
 --     Tables: Departments, Students
 
+select firstname,deptid from Students
+where deptid in(select DeptId from Departments where block = 'A')
 
 -- Q4. [Simple] Show the FirstName of the students who have the same mentor as student 1001 (Faizan).
 --     Don't include Faizan himself.
 --     Table: Students
+
 
 
 -- Q5. [Medium] Which teachers are not mentoring any student? Show their FirstName.
