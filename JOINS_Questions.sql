@@ -88,7 +88,7 @@ order by studentcount desc
 --     that have no students, which must show 0. Why must you use COUNT(s.StudentId) and not COUNT(*)?
 --     Tables: Departments, Students
 
-select d.deptcode, count(s.studentid) as studentcount from  Departments d left join Students s
+select d.deptcode, count(s.StudentId) as studentcount from  Departments d left join Students s
 on d.DeptId = s.DeptId
 group by d.DeptCode
 order by studentcount
@@ -99,12 +99,19 @@ order by studentcount
 --      ON clause. Which version is correct, and why does the other one lose departments?
 --      Tables: Departments, Students
 
-select 
+select s.firstname,d.deptcode from Departments d left join Students s 
+on s.DeptId= d.deptid
+and status = 'active'
+
 
 -- Q11. [Complex] Show all teachers and all departments in one result: teacher FirstName and DeptCode.
 --      Include teachers who have no department AND departments that have no teacher .
 --      Which rows have NULLs, and why?
 --      Tables: Departments, Teachers
+
+select t.firstname, d.deptcode from Departments d left join Teachers t
+on d.DeptId = t.DeptId
+where t.DeptId is null
 
 
 -- Q12. [Complex] The sports committee is planning an inter-department cricket league where every department plays
@@ -241,11 +248,18 @@ where DeptCode = 'AIML'
 --       departments with no teachers, which must show 0.
 --       Tables: Departments, Teachers
 
+select  d.deptcode, count(t.teacherid)as teachercount from Departments d left join teachers t
+on d.DeptId= t.deptid
+group by DeptCode
 
 -- HW17. [Complex] Show each teacher's full name (TeacherName) and the full name of the person they report to
 --       (ReportsToName). The Principal reports to nobody but must still appear.
 --       (Hint: join the Teachers table to itself.)
 --       Table: Teachers
+select * from Teachers
+
+select t.firstname+' '+t.LastName as teachername , t.ReportsTo  from Teachers t 
+where t.DeptId is null
 
 
 -- HW18. [Complex] For each teacher who has people reporting to them, show their FirstName and how many people
