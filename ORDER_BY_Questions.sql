@@ -47,6 +47,7 @@ select deptid,firstname,cgpa from Students order by cgpa desc
 -- Q6. [Medium] Show the Active students of the 2025 batch sorted by LastName, then FirstName.
 --     Table: Students
 
+select firstname,lastname from Students where status = 'Active' order by lastname asc
 
 -- Q7. [Medium] Show the teachers sorted by Designation A to Z, and inside each designation by
 --     ExperienceYears, highest first. Show Designation, FirstName and ExperienceYears.
