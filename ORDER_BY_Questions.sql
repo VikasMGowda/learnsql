@@ -42,6 +42,7 @@ select firstname,joiningdate from teachers order by JoiningDate
 --     Show DeptId, FirstName and CGPA.
 --     Table: Students
 
+select deptid,firstname,cgpa from Students order by cgpa desc
 
 -- Q6. [Medium] Show the Active students of the 2025 batch sorted by LastName, then FirstName.
 --     Table: Students
