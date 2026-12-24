@@ -53,6 +53,7 @@ select firstname,lastname from Students where status = 'Active' order by lastnam
 --     ExperienceYears, highest first. Show Designation, FirstName and ExperienceYears.
 --     Table: Teachers
 
+select designation,firstname,experienceyears from Teachers order by Designation asc
 
 -- Q8. [Complex] Show each teacher's FirstName and yearly salary (Salary x 12) in a column called AnnualSalary,
 --     sorted by AnnualSalary, highest first. Use the alias in ORDER BY.
