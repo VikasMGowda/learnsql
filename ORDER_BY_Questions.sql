@@ -65,12 +65,16 @@ select firstname,salary*12 as annualsalary from teachers order by annualsalary d
 --     Then change the query so that only students who have a CGPA are shown.
 --     Table: Students
 
+SELECT FirstName, CGPA FROM Students ORDER BY CGPA ASC
+
+SELECT FirstName, CGPA FROM Students WHERE CGPA IS NOT NULL ORDER BY CGPA ASC
+
 
 -- Q10. [Complex] Show only FirstName, LastName and City of students, sorted by State A to Z, then City A to Z,
 --      then CGPA highest first. (State and CGPA are used for sorting but not shown.)
 --      Table: Students
 
-
+select firstname,lastname,city from Students order by state asc,city asc,CGPA desc
 
 /* ---------------------------------------------------------------------
    HOMEWORK
@@ -79,6 +83,7 @@ select firstname,salary*12 as annualsalary from teachers order by annualsalary d
 -- HW1. [Simple] Show the students sorted by LastName, A to Z. Show LastName and FirstName.
 --      Table: Students
 
+select FirstName,lastname from Students order by LastName asc
 
 -- HW2. [Simple] Show the teachers sorted by ExperienceYears, highest first. Show FirstName and ExperienceYears.
 --      Table: Teachers
