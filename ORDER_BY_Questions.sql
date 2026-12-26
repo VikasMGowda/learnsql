@@ -88,40 +88,49 @@ select FirstName,lastname from Students order by LastName asc
 -- HW2. [Simple] Show the teachers sorted by ExperienceYears, highest first. Show FirstName and ExperienceYears.
 --      Table: Teachers
 
+select firstname,experienceyears from Teachers order by ExperienceYears desc
 
 -- HW3. [Simple] Show the departments sorted by EstablishedYear, the oldest first. Show DeptCode and EstablishedYear.
 --      Table: Departments
 
+select deptcode,EstablishedYear from Departments order by EstablishedYear asc
 
 -- HW4. [Simple] Show the Inactive students sorted by FirstName. Show FirstName, LastName and Status.
 --      Table: Students
 
+select FirstName, LastName,status from Students where status ='inactive' order by FirstName 
 
 -- HW5. [Simple] Show the students from Belagavi sorted by CGPA, highest first. Show FirstName and CGPA.
 --      Table: Students
 
+select FirstName,CGPA from Students where city ='belagavi' order by CGPA desc
 
 -- HW6. [Medium] Show the students sorted by City, then FirstName. Show City and FirstName.
 --      Table: Students
 
+select firstname,city from Students order by City ,FirstName
 
 -- HW7. [Medium] Show the teachers sorted by DeptId, then Salary, highest first. Show DeptId, FirstName and Salary.
 --      Table: Teachers
 
+select deptid,firstname,Salary from Teachers order by DeptId asc,Salary desc
 
 -- HW8. [Medium] Show the students sorted by AdmissionYear, newest batch first, then by StudentId.
 --      Show StudentId, FirstName and AdmissionYear.
 --      Table: Students
 
+select studentid,firstname,admissionyear from Students order by AdmissionYear desc
 
 -- HW9. [Medium] Show the female students from Bengaluru sorted by CGPA, highest first. Show FirstName and CGPA.
 --      Table: Students
 
+SELECT FirstName,CGPA FROM Students WHERE Gender = 'female' AND City = 'Bengaluru' ORDER BY CGPA DESC
 
 -- HW10. [Medium] Show the students who have backlogs, sorted by Backlogs (most first), then CGPA (lowest first).
 --       Show FirstName, Backlogs and CGPA.
 --       Table: Students
 
+select firstname,backlogs,cgpa from Students order by Backlogs desc, CGPA asc
 
 -- HW11. [Medium] Show each teacher's full name in a column called TeacherName, sorted by TeacherName.
 --       Use the alias in ORDER BY.
