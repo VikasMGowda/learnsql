@@ -136,6 +136,7 @@ select firstname,backlogs,cgpa from Students order by Backlogs desc, CGPA asc
 --       Use the alias in ORDER BY.
 --       Table: Teachers
 
+select firstname+''+lastname as teacherfullname from Teachers order by teacherfullname asc
 
 -- HW12. [Medium] Show the students sorted by AdmissionType, then FeesPaid, highest first.
 --       Show AdmissionType, FirstName and FeesPaid.
