@@ -169,6 +169,7 @@ select * from Students where city ='hyderabad' and firstname not like('A%')
 --       Show FirstName, Phone and DeptId.
 --       Table: Teachers
 
+select firstname,phone,deptid from Teachers where phone is null or DeptId is null
 
 -- HW13. [Medium] Show the students whose CGPA is NOT between 6 and 9. Use NOT BETWEEN. Show FirstName and CGPA.
 --       Table: Students
