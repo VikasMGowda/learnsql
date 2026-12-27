@@ -10,7 +10,9 @@
 USE learningsql;
 GO
 
-select * from Students 
+select * from Students
+
+select * from Teachers
 
 /* ---------------------------------------------------------------------
    CLASS QUESTIONS
@@ -46,6 +48,9 @@ order by totalfees desc
 --     Show Designation, TeacherCount and HighestSalary.
 --     Table: Teachers
 
+select Designation,count(*) as teachercount,max(Salary)as highestsalary from Teachers 
+group by Designation 
+order by highestSalary desc
 
 -- Q5. [Medium] Show the average CGPA of each batch (AdmissionYear), sorted by year.
 --     Why is the average for the 2026 batch empty (NULL)?
