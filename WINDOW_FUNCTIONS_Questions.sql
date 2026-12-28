@@ -182,6 +182,12 @@ select firstname, salary ,dense_rank() over (order by salary desc)as salaryrank 
 --      experience, the lower TeacherId comes first. Show FirstName, ExperienceYears and RowNum.
 --      Table: Teachers
 
+select firstname,experienceyears,ROW_NUMBER() over 
+(order by experienceyears asc ,teacherid desc) as rownum 
+from Teachers
+where designation = 'assistant professor'
+
+select * from teachers
 
 
 -- HW5. [Simple] Sort the teachers by salary, lowest first. Show FirstName, Salary and the salary of the
