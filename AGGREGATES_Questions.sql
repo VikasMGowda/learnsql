@@ -90,23 +90,28 @@ select avg(experienceyears)as Average from Teachers
 -- HW1. [Simple] How many teachers work in the college? Show the number in a column called TeacherCount.
 --      Table: Teachers
 
+select count(*) as teachercount from Teachers
 
 
 -- HW2. [Simple] What is the highest monthly salary paid to a teacher? Name the column HighestSalary.
 --      Table: Teachers
 
+select max(salary) as highestsalary from Teachers
 
 -- HW3. [Simple] What is the total monthly salary paid to all teachers? Name the column TotalSalary.
 --      Table: Teachers
 
+select sum(salary) as totalsalary from Teachers 
 
 -- HW4. [Simple] What is the average CGPA of our students? Name the column AverageCGPA.
 --      Table: Students
 
+select avg(cgpa) as averagecgpa from students
 
 -- HW5. [Simple] In which year was the oldest department established? Name the column OldestYear.
 --      Table: Departments
 
+select min(EstablishedYear) as oldestyear from Departments
 
 -- HW6. [Medium] How many students are Inactive? Name the column InactiveStudents.
 --      Table: Students
