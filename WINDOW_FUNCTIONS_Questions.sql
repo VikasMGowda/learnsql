@@ -94,13 +94,19 @@ select firstname,deptid,Salary, sum(Salary) over(partition by deptid) as deptota
 --      of salary in joining order (RunningTotal).
 --      Table: Teachers
 
-
+select firstname, JoiningDate,Salary,sum(Salary) over (order by joiningdate ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) as runningtotal from Teachers
+where DeptId = 5
+order by JoiningDate 
 
 -- Q12. [Medium] Which teachers have the 3rd-highest experience? Show FirstName and ExperienceYears.
 --      Use DENSE_RANK inside a CTE. Two teachers should appear.
 --      What goes wrong if you use ROW_NUMBER instead?
 --      Table: Teachers
 
+with teach_exp as(
+select firstname,ExperienceYears,DENSE_RANK() 
+over (order by experienceyears desc)as rank_by_exp from Teachers)
+select  * from teach_exp where rank_by_exp = 3
 
 
 /* ---------------------------------------------------------------------
@@ -111,6 +117,7 @@ select firstname,deptid,Salary, sum(Salary) over(partition by deptid) as deptota
 --     If two teachers tie, both must appear. Show DeptCode, FirstName, Salary and SalaryRank.
 --     Why does DS show only one teacher?
 --     Tables: Departments, Teachers
+
 
 
 
@@ -142,6 +149,9 @@ select firstname,deptid,Salary, sum(Salary) over(partition by deptid) as deptota
 --     Prev2Avg, only for teachers who earn more than that average.
 --     (Hint: the frame must stop at the row before the current one.)
 --     Table: Teachers
+
+
+
 /* ---------------------------------------------------------------------
    HOMEWORK
    --------------------------------------------------------------------- */
@@ -149,13 +159,17 @@ select firstname,deptid,Salary, sum(Salary) over(partition by deptid) as deptota
 -- HW1. [Simple] Give every student a serial number in alphabetical order of FirstName, then LastName,
 --      then StudentId. Show SerialNo, FirstName and LastName.
 --      Table: Students
+select * from students
 
-
+select  row_number() over 
+(order by firstname asc,lastname asc, studentid asc)as serialno ,FirstName,LastName,StudentId
+from Students 
 
 -- HW2. [Simple] Rank the students by CGPA, highest first, using RANK. Show FirstName, CGPA and CgpaRank.
 --      Leave out students with no CGPA.
 --      Table: Students
 
+se
 
 
 -- HW3. [Simple] Rank all teachers by salary, highest first, using DENSE_RANK.
