@@ -169,14 +169,14 @@ from Students
 --      Leave out students with no CGPA.
 --      Table: Students
 
-se
-
+select firstname,cgpa ,rank()over(order by cgpa desc)as cgparank from Students
+where CGPA is not null
 
 -- HW3. [Simple] Rank all teachers by salary, highest first, using DENSE_RANK.
 --      Show FirstName, Salary and SalaryRank. Which two teachers share a rank?
 --      Table: Teachers
 
-
+select firstname, salary ,dense_rank() over (order by salary desc)as salaryrank from teachers
 
 -- HW4. [Simple] Number the Assistant Professors from most to least experienced. If two have the same
 --      experience, the lower TeacherId comes first. Show FirstName, ExperienceYears and RowNum.
