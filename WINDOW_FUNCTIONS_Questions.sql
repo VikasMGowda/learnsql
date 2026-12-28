@@ -27,58 +27,68 @@ from teachers
 --     Show FirstName, ExperienceYears and ExpRank.
 --     What rank do Meena and Joseph get? What rank does the next teacher get?
 --     Table: Teachers
-
-
+select firstname,ExperienceYears,rank() over(order by experienceyears desc)as exp_rank from Teachers
 
 -- Q3. [Simple] Write the previous query again with DENSE_RANK, in a column called ExpDenseRank.
 --     What rank does the teacher after Meena and Joseph get now? Why is it different?
 --     Table: Teachers
 
-
+select firstname,ExperienceYears,dense_rank() over(order by experienceyears desc)as exp_rank from Teachers
 
 -- Q4. [Simple] For each teacher, show FirstName, JoiningDate and the name of the teacher who joined
 --     just before them (JoinedBefore). Who has NULL, and why?
 --     Table: Teachers
 
-
+select firstname,joiningdate,lag(FirstName) over (order by joiningdate asc)as joinedbefore from Teachers
 
 -- Q5. [Simple] Show every teacher's FirstName and Salary, with the average salary of all teachers
 --     beside each one (OverallAvg). All 23 teachers must stay in the result.
 --     Table: Teachers
 
+select firstname, salary, avg(salary) over () overallavg from Teachers order by salary desc 
 
 
 -- Q6. [Medium] Rank the teachers by salary inside their own department, highest first.
 --     Show DeptId, FirstName, Salary and DeptRank. Leave out teachers with no department.
 --     Table: Teachers
 
-
+select deptid,firstname,salary ,rank() 
+over(partition by deptid order by salary desc) deptrank from Teachers
+where DeptId is not null
 
 -- Q7. [Medium] Show DeptCode and EstablishedYear for all departments, oldest first, with ROW_NUMBER,
 --     RANK and DENSE_RANK side by side (RowNum, Rnk, DenseRnk).
 --     Three departments started in 1998. What does each function give EEE (1999)?
 --     Table: Departments
 
-
+select deptcode,EstablishedYear,ROW_NUMBER() over (order by establishedyear asc) as row_num ,
+rank() over (order by establishedyear asc) as rank_num,
+dense_rank() over (order by establishedyear asc) as dense_num
+from Departments
 
 -- Q8. [Medium] For the ECE teachers (DeptId 3), sorted by salary from highest to lowest, show FirstName,
 --     Salary and the next lower salary (NextSalary). Use LEAD.
 --     Table: Teachers
 
+select firstname,salary,LEAD(salary) over (order by salary desc)as nextsalary from Teachers
+where DeptId =3
+order by Salary desc
 
 
 -- Q9. [Medium] Take only the teachers whose Designation is 'Professor', highest salary first.
 --     How much less does each one earn than the professor just above? Show FirstName, Salary and Gap.
 --     Table: Teachers
 
-
+select firstname,salary,lag(Salary) over (order by salary desc)- salary as gap from Teachers
+where Designation = 'professor'
+order by Salary desc
 
 -- Q10. [Medium] Show each teacher's FirstName, DeptId, Salary and the total salary of their department
 --      (DeptTotal). Leave out teachers with no department.
 --      Why can't GROUP BY DeptId give this result on its own?
 --      Table: Teachers
 
-
+select firstname,deptid,Salary, sum(Salary) over(partition by deptid) as deptotal from Teachers 
 
 -- Q11. [Medium] For the ME teachers (DeptId 5), show FirstName, JoiningDate, Salary and a running total
 --      of salary in joining order (RunningTotal).
