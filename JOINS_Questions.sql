@@ -287,17 +287,26 @@ ORDER BY ReporteeCount DESC
 -- HW19. [Complex] Which departments, by name, have more than 25 students? Show DeptName and StudentCount.
 --       Tables: Departments, Students
 
-
-
+select d.DeptName,count(s.studentid) as studentcount from Departments d inner join Students s
+on d.DeptId =s.DeptId
+group by d.deptname
+having count(s.StudentId) > 25 
 
 -- HW20. [Complex] Which mentors look after 2 or more Inactive students? Show the mentor's FirstName and
 --       InactiveCount, most first.
 --       Tables: Students, Teachers
 
+select t.firstname,count(s.StudentId) as inactivecount from Teachers t left join Students s
+on t.TeacherId =s.MentorId
+where s.status = 'inactive'
+group by t.TeacherId,t.FirstName
+having count(s.studentid) >= 2
+order by inactivecount desc
 
 -- HW21. [Complex] Show the top 5 students by CGPA with their DeptName and their mentor's FirstName (MentorName).
 --       If two students have the same CGPA, show the lower StudentId first.
 --       Tables: Departments, Students, Teachers
+
 
 
 -- HW22. [Complex] Show how many first-year students (AdmissionYear 2026) each department has (DeptCode and
