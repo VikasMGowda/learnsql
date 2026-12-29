@@ -194,19 +194,23 @@ select * from teachers
 --      teacher just before them in that order (PrevSalary).
 --      Table: Teachers
 
-
+select firstname, salary ,lag(Salary) over (order by salary asc) as prevsalary from Teachers
+order by Salary asc
 
 -- HW6. [Simple] For each teacher, show FirstName, JoiningDate and the name of the teacher who joined
 --      just after them (JoinedAfter). Use LEAD.
 --      Table: Teachers
 
-
+select firstname,JoiningDate,LEAD(JoiningDate) over (order by joiningdate)as joinedafter  from Teachers
 
 -- HW7. [Simple] Sort the departments by EstablishedYear, then DeptId. Show DeptCode, EstablishedYear and
 --      the DeptCode of the next department in that order (NextDept).
 --      Table: Departments
 
-
+select deptcode,EstablishedYear,deptid,LEAD(DeptCode) over 
+(order by establishedyear asc,deptid asc) as nextdept 
+from Departments
+order by EstablishedYear asc,DeptId asc 
 
 -- HW8. [Simple] Show each teacher's FirstName and Salary, with the highest salary in the college
 --      beside each one (HighestSalary).
