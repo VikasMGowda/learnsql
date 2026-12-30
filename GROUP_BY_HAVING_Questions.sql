@@ -56,6 +56,11 @@ order by highestSalary desc
 --     Why is the average for the 2026 batch empty (NULL)?
 --     Table: Students
 
+select avg(cgpa)as averagecgpa, admissionyear from students 
+group by AdmissionYear
+order by admissionyear asc
+
+
 
 -- Q6. [Complex] Which cities have more than 15 students? Show City and StudentCount, biggest first.
 --     Table: Students
@@ -103,38 +108,58 @@ ORDER BY DeptId
 -- HW1. [Simple] How many students come from each state? Show State and StudentCount.
 --      Table: Students
 
+select state,count(studentid) as studentcount from Students
+group by State
 
 -- HW2. [Simple] How many teachers hold each designation? Show Designation and TeacherCount.
 --      Table: Teachers
 
+select designation,count(teacherid) as teachercount from Teachers
+group by Designation
 
 -- HW3. [Simple] How many students are there in each batch (AdmissionYear)? Show AdmissionYear and StudentCount.
 --      Table: Students
 
+select AdmissionYear,count(studentid) as studentcount from Students
+group by AdmissionYear
 
 -- HW4. [Simple] How many departments are there in each Block? Show Block and DeptCount.
 --      Table: Departments
 
+select block,count(deptid) as deptcount from Departments
+group by Block
 
 -- HW5. [Simple] How many students are Active and how many are Inactive? Show Status and StudentCount.
 --      Table: Students
 
+select status,count(studentid)as studentcount from Students
+group by status
 
 -- HW6. [Medium] Show the average salary for each designation, highest average first.
 --      Table: Teachers
 
+select avg(salary)as averagesalary,designation from Teachers
+group by Designation
+order by averagesalary desc
 
 -- HW7. [Medium] Show the total fees collected from each city, highest first.
 --      Table: Students
 
+select city,sum(feespaid) as totalfees from students
+group by city 
+order by totalfees desc
 
 -- HW8. [Medium] Show the highest CGPA in each department (DeptId), sorted by DeptId.
 --      Table: Students
 
+select deptid,max(cgpa) as highestcgpa from students
+group by DeptId
+order by deptid asc
 
 -- HW9. [Medium] How many students have 0, 1, 2, 3 and 4 backlogs? Show Backlogs and StudentCount, sorted by Backlogs.
 --      Table: Students
 
+s
 
 -- HW10. [Medium] Looking only at Inactive students, how many came through each admission type?
 --       Table: Students
