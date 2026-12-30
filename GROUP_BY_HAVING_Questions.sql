@@ -159,7 +159,9 @@ order by deptid asc
 -- HW9. [Medium] How many students have 0, 1, 2, 3 and 4 backlogs? Show Backlogs and StudentCount, sorted by Backlogs.
 --      Table: Students
 
-s
+select Backlogs,COUNt(studentid)as studentcount FROM Students
+group by Backlogs
+order by Backlogs asc
 
 -- HW10. [Medium] Looking only at Inactive students, how many came through each admission type?
 --       Table: Students
