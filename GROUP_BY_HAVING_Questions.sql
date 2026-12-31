@@ -166,9 +166,15 @@ order by Backlogs asc
 -- HW10. [Medium] Looking only at Inactive students, how many came through each admission type?
 --       Table: Students
 
+select 
 
 -- HW11. [Medium] How many teachers live in each city? Show City and TeacherCount, most first.
 --       Table: Teachers
+
+select city,count(teacherid) as teachercount from teachers
+group by city
+having max(TeacherId)  > 1
+order by teachercount desc
 
 
 -- HW12. [Medium] Show the average CGPA of male students and of female students (group by Gender).
