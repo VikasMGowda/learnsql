@@ -180,6 +180,9 @@ order by teachercount desc
 -- HW12. [Medium] Show the average CGPA of male students and of female students (group by Gender).
 --       Table: Students
 
+select gender,avg(cgpa)as averagecgpa from Students
+group by Gender
+
 
 -- HW13. [Medium] For each department (DeptId), show the earliest and the latest teacher JoiningDate,
 --       in columns called FirstJoined and LastJoined.
