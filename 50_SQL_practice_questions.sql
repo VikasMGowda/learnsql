@@ -27,6 +27,7 @@ order by Salary,Designation desc
 -- Show all departments and the names of their students.
 -- Departments that have no students must also appear.
 
+select 
 
 -- QUESTION 3
 -- What is the second-highest salary paid to a teacher?
@@ -107,6 +108,13 @@ order by Salary,Designation desc
 -- QUESTION 18
 -- For every DeptId, show the number of male students
 -- and the number of female students.
+
+SELECT DeptId,
+       SUM(CASE WHEN Gender = 'M' THEN 1 ELSE 0 END) AS MaleStudents,
+       SUM(CASE WHEN Gender = 'F' THEN 1 ELSE 0 END) AS FemaleStudents
+FROM Students
+GROUP BY DeptId
+ORDER BY DeptId
 
 
 -- QUESTION 19
