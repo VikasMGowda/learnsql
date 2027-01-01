@@ -120,6 +120,7 @@ ORDER BY DeptId
 -- QUESTION 19
 -- Which teachers joined the college before teacher 110 did?
 
+select 
 
 -- QUESTION 20
 -- Which states have students from at least 3 different cities?
@@ -132,9 +133,15 @@ ORDER BY DeptId
 -- the mentor's experience.
 
 
+
 -- QUESTION 22
 -- Show every student's full name and the name of the
 -- department they study in.
+
+select s.firstname+' '+s.lastname as fullname,d.deptname from Students s inner join Departments d
+on
+d.deptid= s.deptid
+
 
 
 -- QUESTION 23
