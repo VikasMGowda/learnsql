@@ -68,6 +68,8 @@ select
 -- QUESTION 10
 -- How many students are studying in each DeptId?
 
+select deptid,count(studentid) as Noofstudents  from Students
+group by DeptId
 
 -- QUESTION 11
 -- Which teachers do not mentor any student?
