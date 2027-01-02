@@ -142,6 +142,9 @@ select firstname+''+lastname as teacherfullname from Teachers order by teacherfu
 --       Show AdmissionType, FirstName and FeesPaid.
 --       Table: Students
 
+select firstname,admissiontype,feespaid from students 
+order by admissiontype asc, feespaid desc
+
 
 -- HW13. [Medium] Show the teachers who joined after 2010, sorted by JoiningDate, newest first.
 --       Show FirstName and JoiningDate.
